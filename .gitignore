@@ -161,3 +161,8 @@ vite.config.ts.timestamp-*
 public/goalbell-life.png
 evidence/browser/page@8d5fbe84ecd3e80f47d2f3219c10e9b6.webm
 evidence/browser/openrail-reference.png
+
+.env.local
+.env.*.local
+.vercel
+.env*

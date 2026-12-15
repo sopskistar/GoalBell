@@ -1,0 +1,4 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {assessRecord,getRecord,ownerFromHeader} from '@/lib/agent-store';
+export const runtime='nodejs';export const maxDuration=60;
+export async function POST(req:NextRequest){const owner=ownerFromHeader(req.headers.get('authorization'));if(!owner)return NextResponse.json({error:'Private access key required'},{status:401});try{const {id}=await req.json();if(typeof id!=='string')return NextResponse.json({error:'Goal ID required'},{status:400});const record=await getRecord(id);if(!record||record.owner!==owner)return NextResponse.json({error:'Goal not found'},{status:404});return NextResponse.json({record:await assessRecord(record,'manual')},{headers:{'cache-control':'no-store'}})}catch{return NextResponse.json({error:'Check unavailable'},{status:503})}}

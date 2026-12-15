@@ -1,5 +1,5 @@
 import {MINTS,type Holding,type Price,type Quote} from './engine';
-const RPC=process.env.SOLANA_RPC_URL||'https://api.mainnet-beta.solana.com';
+const RPC=process.env.SOLANA_RPC_URL||(process.env.HELIUS_API_KEY?`https://mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`:'https://api.mainnet-beta.solana.com');
 const priceCache=new Map<string,{at:number,data:{prices:Record<string,Price>,usdcUsd?:number}}>();
 async function json(url:string,init?:RequestInit){const r=await fetch(url,{...init,cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error(`${new URL(url).host}: HTTP ${r.status}`);return r.json()}
 async function rpc(method:string,params:unknown[]){const data=await json(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(data.error)throw new Error(`Solana RPC: ${data.error.message}`);return data.result}
