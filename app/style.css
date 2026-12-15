@@ -23,3 +23,4 @@
 .market-strip-values{animation:marketShift 9s ease-in-out infinite alternate}@keyframes marketShift{to{transform:translateX(-16px)}}
 
 .market-strip-values em{font-style:normal;color:var(--text-green);font-size:12px}
+.agent-panel{display:flex;justify-content:space-between;align-items:start;gap:28px;padding:28px;background:var(--white);border-left:4px solid var(--emerald);margin:20px 0 30px}.agent-panel h3{font-family:var(--display);font-size:32px;font-weight:400;margin:8px 0}.agent-panel p{font-size:14px;color:var(--muted);line-height:1.6;max-width:650px}.agent-panel p strong{color:var(--forest)}.agent-panel .button{flex:none}@media(max-width:700px){.agent-panel{display:block;padding:22px}.agent-panel .button{margin-top:15px}.workspace-tabs{overflow-x:auto;white-space:nowrap}}
