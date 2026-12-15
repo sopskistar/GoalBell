@@ -42,6 +42,7 @@ See [architecture and calculation assumptions](docs/architecture.md), [research 
 
 - [Desktop landing page](evidence/browser/home-1440.png)
 - [Mobile landing page](evidence/browser/home-390.png)
+- [Production mobile goal view](evidence/browser/production-mobile-390.png) and [genuine in-app alert](evidence/browser/production-notification-1440.png)
 - [Goal workspace](evidence/browser/workspace-1440.png)
 - [Goal creation](evidence/browser/create-goal-1440.png)
 - [Internal continuous scroll browser recording](evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm)
