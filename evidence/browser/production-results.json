@@ -1,0 +1,10 @@
+{
+  "title": "GoalBell — Stop watching prices. Start reaching goals.",
+  "parsedName": "A savings goal",
+  "initialStatus": "You’re getting closer",
+  "editedStatus": "Your goal is within reach",
+  "alertCount": 1,
+  "errors": [],
+  "mobileOverflow": false,
+  "reducedMotion": "1e-05s"
+}

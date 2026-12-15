@@ -1,0 +1,6 @@
+evidence/
+docs/
+scripts/
+tests/
+*.md
+public/goalbell-life.png
