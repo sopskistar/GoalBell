@@ -166,3 +166,4 @@ evidence/browser/openrail-reference.png
 .env.*.local
 .vercel
 .env*
+demo/.private-access.local
