@@ -1,0 +1,94 @@
+{
+  "observedAt": "2026-12-15T20:46:12.829Z",
+  "foreignListEmpty": true,
+  "foreignCheck": 404,
+  "active": true,
+  "events": [
+    {
+      "at": "2026-12-15T20:45:38.714Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:40:38.000Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:35:28.351Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:30:58.127Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:25:28.356Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:20:34.108Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:15:38.634Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:10:38.202Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:05:28.102Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T20:01:09.506Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:55:28.744Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:50:37.259Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:45:38.637Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:40:39.191Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:35:27.908Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:30:54.581Z",
+      "status": "not-yet",
+      "source": "scheduled"
+    },
+    {
+      "at": "2026-12-15T19:29:22.134Z",
+      "status": "not-yet",
+      "source": "manual"
+    }
+  ],
+  "notices": []
+}

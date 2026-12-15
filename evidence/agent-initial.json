@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-15T19:29:21.277Z",
+  "goalId": "dd63f11c-0da6-4b64-90dc-2be0bd313557",
+  "persisted": true,
+  "active": true,
+  "assessmentAt": "2026-12-15T19:29:22.134Z",
+  "network": "mainnet-beta",
+  "status": "not-yet",
+  "marketUsd": 1.15,
+  "accessibleUsd": 0.58,
+  "holdings": [
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "raw": "20452404",
+      "decimals": 9,
+      "priceId": "solana",
+      "priceAt": "2026-12-15T19:29:04.000Z",
+      "quoteAt": "2026-12-15T19:29:22.134Z",
+      "quoteOutRaw": "588628",
+      "available": true
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "raw": "100",
+      "decimals": 6,
+      "priceId": "usd-coin",
+      "priceAt": "2026-12-15T19:29:04.000Z",
+      "available": true
+    },
+    {
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "raw": "374861718",
+      "decimals": 6,
+      "available": false
+    }
+  ],
+  "executionCount": 1,
+  "scheduledCount": 0,
+  "notificationCount": 0
+}

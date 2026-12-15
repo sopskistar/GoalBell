@@ -4,3 +4,6 @@ scripts/
 tests/
 *.md
 public/goalbell-life.png
+
+demo/
+.env*
