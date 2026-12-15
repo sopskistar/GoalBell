@@ -1,0 +1,126 @@
+{
+  "started": "2026-12-15T20:58:29.984Z",
+  "errors": [],
+  "checks": [],
+  "closed": "2026-12-15T20:58:35.334Z",
+  "reopened": "2026-12-15T20:58:38.992Z",
+  "events": [
+    {
+      "at": "2026-12-15T20:57:08.802Z",
+      "source": "manual",
+      "status": "achievable"
+    },
+    {
+      "at": "2026-12-15T20:57:06.747Z",
+      "source": "manual",
+      "status": "achievable"
+    },
+    {
+      "at": "2026-12-15T20:57:03.003Z",
+      "source": "manual",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:55:29.564Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:50:37.853Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:45:38.714Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:40:38.000Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:35:28.351Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:30:58.127Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:25:28.356Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:20:34.108Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:15:38.634Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:10:38.202Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:05:28.102Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T20:01:09.506Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:55:28.744Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:50:37.259Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:45:38.637Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:40:39.191Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:35:27.908Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:30:54.581Z",
+      "source": "scheduled",
+      "status": "not-yet"
+    },
+    {
+      "at": "2026-12-15T19:29:22.134Z",
+      "source": "manual",
+      "status": "not-yet"
+    }
+  ],
+  "notices": [
+    {
+      "at": "2026-12-15T20:57:06.747Z",
+      "targetUsd": 0.1,
+      "accessibleUsd": 0.58
+    }
+  ]
+}

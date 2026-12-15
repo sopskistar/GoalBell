@@ -1,76 +1,92 @@
-# GoalBell
+# GoalBell · AI Agents
 
-## Stop watching prices. Start reaching goals.
+[Open GoalBell](https://goalbell.vercel.app/) · [Try the workspace](https://goalbell.vercel.app/workspace?new) · [Production walkthrough](demo/README.md)
 
-![GoalBell desktop experience](evidence/browser/home-1440.png)
+**Can I afford my goal with the crypto I can actually convert?** GoalBell watches a public Solana wallet against a confirmed USD target. Its agent checks balances and conversion routes on a schedule, remembers earlier assessments and records an in-app notice when a goal becomes achievable. It has no signing authority.
 
-GoalBell helps people turn cryptocurrency holdings into real-life financial goals. Built with CoinGecko, Solana and Jupiter, it checks what users hold, what their crypto is worth and how much they could actually access before telling them whether a goal is achievable.
+![GoalBell on desktop](demo/screenshots/01-hero.png)
 
-**Live application:** [goalbell.vercel.app](https://goalbell.vercel.app). **Local preview:** `npm install && npm run dev`, then open `http://localhost:3000`.
+## From intention to evidence
 
-### Why it exists
+1. Describe a goal, such as “Notify me when I can afford a laptop for $900 while keeping $200.” The [interpreter](app/api/interpret/route.ts) calls the OpenAI Responses API with a strict schema for the intention, amount, currency, retained amount, eligible symbols, notification condition and missing details. It requests clarification for unknown amounts or a non-USD target. Review the USD fields, inspect holdings and explicitly select any asset restrictions before saving. Extracted symbols and free-form conditions do not automatically become trading rules.
+2. [Solana mainnet](src/lib/providers.ts) supplies SOL and SPL balances in raw units. GoalBell reserves 0.01 SOL for potential fees and excludes frozen balances and unverified Token-2022 transfers. Anyone can inspect a public address. This does not establish ownership.
+3. CoinGecko supplies reference prices by ID or mint and the USDC/USD rate. Jupiter Swap V2 supplies quote-only routes into USDC. GoalBell applies a conservative 0.5% buffer to quoted output. Existing eligible USDC needs no swap.
+4. The [deterministic engine](src/lib/engine.ts) compares estimated accessible USD against target plus retained USD. It rounds down per asset, requires fresh inputs and distinguishes achievable, underfunded, stale and unavailable results. The market total covers eligible assets with usable data. It can differ from a wallet's entire portfolio value.
+5. Save a goal and close the browser. Reopen the same browser profile to see the latest assessment, history, alerts and pause or resume controls.
 
-A token price alert asks you to choose a price. A real-life goal asks a different question: “Can my current holdings pay for this?” Multiple tokens, route availability and the amount someone wants to keep make the answer harder than a portfolio balance suggests. GoalBell connects the goal to actual wallet data and current conversion estimates.
-
-### What works
-
-1. Describe a goal in plain language, then confirm the name and USD amount. A structured parser flags missing amounts; it is **not** an AI model.
-2. Enter any public Solana wallet address, or connect a compatible browser wallet to fill the address. Public inspection never proves ownership.
-3. GoalBell reads SOL and SPL holdings from **Solana mainnet**, including token decimals and frozen status. It leaves 0.01 SOL out of a prospective SOL conversion to account for possible transaction costs. Token-2022 assets are shown but excluded from accessible value until their extension rules can be verified.
-4. **CoinGecko** supplies USD reference prices by verified ID or Solana mint and the USDC/USD conversion rate, with update timestamps.
-5. **Jupiter Swap V2** supplies quote-only USDC conversion options for transfer-eligible assets. The assessment uses a conservative 0.5% reduction of quote output. No quote is presented as an executed swap.
-6. One deterministic financial engine compares the target plus any user-confirmed amount to retain with the estimated accessible value. It distinguishes achievable, not yet, stale and unavailable states.
-7. Goals, meaningful status changes and in-app alerts are saved in this browser. The page checks every five minutes while open and visible, and Check now uses the same engine.
-
-Goals are assessed independently. Two goals can refer to the same wallet funds; GoalBell does not reserve or lock them. No transaction or fiat withdrawal is implemented.
-
-### Architecture
+## How the agent keeps working
 
 ```mermaid
 flowchart LR
-  Goal[Confirmed USD goal] --> Engine[Deterministic assessment]
-  Wallet[Solana mainnet holdings] --> Engine
-  Prices[CoinGecko reference prices + USDC/USD] --> Engine
-  Quotes[Jupiter Swap V2 USDC quotes] --> Engine
-  Engine --> Workspace[Goal progress + evidence]
-  Workspace --> Alerts[Browser-saved in-app alert]
+  Text[Goal description] --> Draft[OpenAI or labeled parser]
+  Draft --> Review[User confirms constraints]
+  Review --> Store[(Upstash Redis)]
+  Timer[cron-job.org every five minutes] --> Worker[Authenticated GET /api/agent/cron]
+  Store --> Worker
+  Worker --> Data[Solana + CoinGecko + Jupiter]
+  Data --> Engine[Deterministic assessment]
+  Engine --> Store
+  Engine --> Notice[In-app notice on entry to achievable]
+  Notice --> Store
+  Store --> UI[Private workspace]
 ```
 
-See [architecture and calculation assumptions](docs/architecture.md), [research and sponsor fit](docs/research.md), and the [official demo plan](docs/demo-plan.md). The official demo is deliberately unproduced pending frontend approval.
+The browser creates a random bearer token and keeps it locally. The server indexes records by its SHA-256 hash. Loss of browser storage can prevent recovery. The [agent store](src/lib/agent-store.ts) persists the latest assessment, timestamps, up to 50 check events and 50 notices per goal. A paused goal leaves the active index. The [cron handler](app/api/agent/cron/route.ts) verifies the existing bearer secret and acquires a Redis lock. The visible workspace can also request checks. Manual and scheduled events are labeled separately.
 
-### Screenshots and evidence
+## Production verification · 15 December 2026 UTC
 
-- [Desktop landing page](evidence/browser/home-1440.png)
-- [Mobile landing page](evidence/browser/home-390.png)
-- [Production mobile goal view](evidence/browser/production-mobile-390.png) and [genuine in-app alert](evidence/browser/production-notification-1440.png)
-- [Goal workspace](evidence/browser/workspace-1440.png)
-- [Goal creation](evidence/browser/create-goal-1440.png)
-- [Internal continuous scroll browser recording](evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm)
-- [Browser acceptance results](evidence/browser/results.json), [accessibility audit](evidence/browser/accessibility.json), and [freshness check](evidence/browser/freshness-results.json)
-- [Live achievable assessment](evidence/live-assessment.json), [live underfunded assessment](evidence/live-assessment-underfunded.json), and [production assessment](evidence/production-assessment.json)
+- **Interpretation** — The [production request](evidence/interpretation.json) extracted a $1 USD target through the labeled structured parser. OpenAI returned HTTP 429 for exhausted quota. Model extraction and model clarification remain unverified.
+- **RPC** — Production logs confirmed Helius HTTP 401 and a switch to public Solana mainnet RPC. The public endpoint is rate limited.
+- **Wallet and conversion** — The [first saved check](evidence/agent-initial.json) observed three mainnet holdings at 19:29:22 UTC. CoinGecko and a Jupiter SOL route yielded $1.15 market value and $0.58 estimated accessible value against a $1 target.
+- **Autonomy** — The [isolated record](evidence/agent-history.json) shows 16 scheduled underfunded assessments from 19:30:54.581 through 20:45:38.714 UTC with no browser running for this goal. The second check was at 19:35:27.908. The verifier never called cron. An unrelated token listed zero records and received HTTP 404 on a check of the known goal.
+- **Notification** — Editing the target from $1 to $0.10 produced [one in-app notice](demo/screenshots/12-notification.png). [Rechecking the achievable goal](evidence/agent-browser.json) preserved the same notification. This was an intentional target change, with no evidence of a market-driven crossing.
+- **Browser** — [Agent activity](demo/screenshots/09-agent.png) · [Scheduled events](demo/screenshots/10-scheduled.png) · [Holdings and providers](demo/screenshots/07-holdings.png) · [Mobile workspace](demo/screenshots/16-mobile-workspace.png).
+- **Responsive QA** — [Chromium samples](evidence/responsive.json) at 1920, 1440, 1280, 768 and 390 CSS pixels showed no page exceptions or document overflow on the landing page or goal detail. Landing animations advanced across frames and stopped under reduced motion. Initial capture attempts needed retries for imagery and workspace loading.
 
-### Run locally
+## Run locally
+
+Use Node.js 24 and npm. From the repository root run the following commands.
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
+# Populate the server-side configuration, then start Next.js
 npm run dev
 ```
 
-Optional server-side variables are `COINGECKO_API_KEY`, `JUPITER_API_KEY`, and `SOLANA_RPC_URL`. Keys are never shipped to the client. Without paid keys, public provider limits and availability apply. The application requires outbound access to CoinGecko, Solana RPC and Jupiter. No seed phrase or private key is needed.
+Visit [localhost:3000](http://localhost:3000). Use an isolated development store for testing. Never put credentials in the browser or commit environment files.
+
+| Server variable | Purpose |
+| --- | --- |
+| `COINGECKO_API_KEY` or `COINGECKO_PRO_API_KEY` | CoinGecko Pro, otherwise public API |
+| `HELIUS_API_KEY` | Mainnet RPC with public fallback on HTTP 401 or 403 |
+| `SOLANA_RPC_URL` | Optional explicit override that bypasses Helius selection |
+| `JUPITER_API_KEY` | Swap V2 quotes |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Private persistence and monitoring |
+| `OPENAI_API_KEY`, optional `OPENAI_MODEL` | Model interpretation, default gpt-4o-mini |
+| `CRON_SECRET` | Must match the external scheduler's bearer credential |
+
+### Checks
 
 ```bash
-npm run test
-./node_modules/.bin/tsc --noEmit
+npm test
+npx tsc --noEmit
 npm run build
+npx playwright install chromium
 ```
 
-### Verification
+All 10 engine tests passed, along with the separate TypeScript check and production build. The build skips type validation, so keep the separate check.
 
-Ten financial engine tests pass. TypeScript and the production build pass. Chromium checked seven responsive widths without page errors or horizontal overflow. The final axe-core pass found zero WCAG A/AA violations on desktop and mobile landing and workspace views. A production browser flow verified both underfunded and achievable states and exactly one real alert after a repeat check. See [verification details](docs/verification.md).
+The following scripts use **production** by default. The first creates or reuses a private test goal and requests a manual assessment. The second reads its history and verifies token isolation. Keep the ignored local token private. The screenshot tool's default mode edits the verification target and toggles monitoring. Its separate `--interpret` mode makes a model request and `--matrix` checks responsive layouts.
 
-### Security and current limits
+```bash
+node scripts/agent-production-check.cjs
+node scripts/agent-history.cjs
+node scripts/agent-screenshots.cjs --matrix
+```
 
-The API accepts a public address and validated goal only; it has no transaction endpoint. A small in-memory per-IP rate cap protects public providers within a single server instance. Browser storage is local to one browser, so goals do not sync between devices and checks stop when the page closes. There is no email, push, persistent background job, savings transfer, verified fiat off-ramp, local-currency conversion, cost-basis inference or AI model. Quotes can change; multiple quotes are not a promise of simultaneous execution. A distributed rate limiter, persistent scheduler, verified token extension support and a model-backed interpreter are future work.
+## Limits
 
-**Data by CoinGecko API.** Powered by CoinGecko, Jupiter and Solana. No endorsement or guaranteed outcome is implied.
+USD estimates can change before conversion. Quotes expire after 30 seconds and reference prices after two minutes. Goals can count the same assets independently. No funds are reserved, traded or transferred. Alerts are in-app only. Background checks depend on provider limits and scheduler availability. The current worker processes at most 15 active IDs per invocation without pagination. Interpretation rate limiting is per server instance. Earlier implementation notes in docs describe previous milestones.
+
+Data by CoinGecko API. Built with Solana, Jupiter, Upstash and OpenAI.

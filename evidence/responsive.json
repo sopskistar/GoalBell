@@ -1,0 +1,404 @@
+{
+  "started": "2026-12-15T20:59:58.468Z",
+  "errors": [],
+  "checks": [
+    {
+      "path": "/",
+      "width": 1920,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [
+            3483,
+            3483,
+            3483,
+            3483,
+            3483
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -8.82436)"
+        },
+        {
+          "overflow": 0,
+          "animations": [
+            3783,
+            3783,
+            3783,
+            3783,
+            3783
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -6.20223)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 1920,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [
+            4783,
+            4783,
+            4783,
+            4783,
+            4783
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -0.191984)"
+        },
+        {
+          "overflow": 0,
+          "animations": [
+            5083,
+            5083,
+            5083,
+            5083,
+            5083
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -0.027544)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 1280,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [
+            6066,
+            6066,
+            6066,
+            6066,
+            6066
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -4.87624)"
+        },
+        {
+          "overflow": 0,
+          "animations": [
+            6366,
+            6366,
+            6366,
+            6366,
+            6366
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -7.53809)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 1280,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [
+            7383,
+            7383,
+            7383,
+            7383,
+            7383
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -12.9451)"
+        },
+        {
+          "overflow": 0,
+          "animations": [
+            7683,
+            7683,
+            7683,
+            7683,
+            7683
+          ],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, -12.8641)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [
+            8683,
+            8683,
+            8683,
+            8683
+          ],
+          "transform": "matrix(0.897808, 0.0627808, -0.0627808, 0.897808, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [
+            8983,
+            8983,
+            8983,
+            8983
+          ],
+          "transform": "matrix(0.897808, 0.0627808, -0.0627808, 0.897808, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.897808, 0.0627808, -0.0627808, 0.897808, 0, 0)"
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": "matrix(0.897808, 0.0627808, -0.0627808, 0.897808, 0, 0)"
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1920,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1920,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1440,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1440,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1280,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 1280,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 768,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 768,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 390,
+      "reduce": false,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    },
+    {
+      "path": "/workspace",
+      "width": 390,
+      "reduce": true,
+      "frames": [
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        },
+        {
+          "overflow": 0,
+          "animations": [],
+          "transform": null
+        }
+      ]
+    }
+  ]
+}
