@@ -1,0 +1,21 @@
+{
+  "vercelRuntimeLog": {
+    "timestamp": "2026-12-15T21:24:55.216Z",
+    "deploymentId": "dpl_2rFYqi1U8TvXfTpLCEZodCCx4BZh",
+    "domain": "goalbell.vercel.app",
+    "environment": "production",
+    "requestPath": "/api/assess",
+    "requestMethod": "POST",
+    "level": "info",
+    "message": "GoalBell Helius mainnet getBalance slot 481955533"
+  },
+  "productionAssessment": {
+    "http": 200,
+    "at": "2026-12-15T21:24:55.570Z",
+    "status": "not-yet",
+    "network": "mainnet-beta",
+    "holdings": 3,
+    "accessibleUsd": 0.58,
+    "marketUsd": 1.14
+  }
+}

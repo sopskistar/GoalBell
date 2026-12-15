@@ -48,18 +48,25 @@ async function run(){
     fs.writeFileSync('evidence/agent-browser.json',JSON.stringify(result,null,2));
     return;
   }
-  if(process.argv.includes('--interpret')){
+  if(process.argv.includes('--interpret')||process.argv.includes('--input')){
     await open();
     await visit('/workspace?new');
-    await page.locator('#goal-input').fill('Notify me when I can afford a savings goal of $1');
+    for(let i=0;i<2 && await page.getByText(/Private monitoring is temporarily unavailable/).count();i++){
+      await visit('/workspace?new');
+    }
+    assert.equal(await page.getByText(/Private monitoring is temporarily unavailable/).count(),0);
+    const prompt='Save $1 for school using only SOL while keeping $0.20.';
+    await page.locator('#goal-input').fill(prompt);
     await shot('03-create');
+    if(process.argv.includes('--input'))return;
     const response=page.waitForResponse(r=>r.url()===base+'/api/interpret');
     await click('Interpret');
-    const {source,model,targetUsd,missing}=await (await response).json();
-    console.log({source,model,targetUsd,missing});
-    fs.writeFileSync('evidence/interpretation.json',JSON.stringify({at:new Date(),source,model,targetUsd,missing},null,2));
-    await page.locator('.field-hint').filter({hasText:/interpretation/i}).first().waitFor();
+    const data=await (await response).json();
+    console.log(data);
+    assert.equal(data.source,'ai');
+    await page.locator('.field-hint').filter({hasText:'AI interpretation'}).first().waitFor();
     await shot('04-interpret');
+    fs.writeFileSync('evidence/interpretation.json',JSON.stringify({at:new Date(),prompt,...data},null,2)+'\n');
     return;
   }
   if(process.argv.includes('--matrix')){

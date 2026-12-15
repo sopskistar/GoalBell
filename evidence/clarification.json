@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-15T21:23:29.708Z",
+  "data": {
+    "name": "Laptop Purchase Notification",
+    "intention": "Afford a laptop while preserving investment",
+    "targetUsd": null,
+    "currency": "USD",
+    "retainUsd": null,
+    "eligibleSymbols": [],
+    "notificationCondition": "Notify me when funds are available for a laptop",
+    "missing": [
+      "Please specify the amount you want to retain from your original investment.",
+      "target amount",
+      "original investment amount to retain"
+    ],
+    "source": "ai",
+    "model": "gpt-4o-mini"
+  },
+  "prompt": "Notify me when I can afford a laptop while keeping my original investment."
+}

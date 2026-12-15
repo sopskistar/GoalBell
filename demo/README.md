@@ -5,8 +5,8 @@
 | Time | Screenshots | Direction |
 | --- | --- | --- |
 | 0–8 s | 01, 02 | Start on the hero. Move down to the real-life goals. |
-| 8–20 s | 03, 04, 05 | Hold on the interpretation label and the amount. Show the separate saved verification goal. |
-| 20–36 s | 07, 06 | Show SOL, the provider timestamps and the conversion route. Compare the two dollar figures. |
+| 8–20 s | 03, 04, 05 | Show the AI interpretation label, $1 target and $0.20 reserve. Show the separate saved verification goal. |
+| 20–36 s | 19, 07, 06 | Show the production Helius slot, then SOL, the provider timestamps and the conversion route. Compare the two dollar figures. |
 | 36–49 s | 10, 11 | Highlight consecutive scheduled rows and their UTC times. |
 | 49–62 s | 08, 12 | Explain the deliberate target edit before showing the alert. |
 | 62–75 s | 09, 13, 14, 18 | Show pause, resume and the request for a fresh assessment. |
@@ -18,9 +18,9 @@ One male voice, deep and clear. Project confidently. Pause between the two amoun
 
 “Can my crypto actually pay for my goal? GoalBell answers that question with the money I could access today.
 
-I describe what I want and confirm the amount. GoalBell supports AI interpretation. In this run, OpenAI had no available credits, so the labeled structured parser picked up one dollar.
+I want to save one dollar for school using only SOL, while keeping twenty cents. OpenAI extracts those details. I confirm the amounts and choose which holdings count.
 
-Now look at this saved goal. GoalBell reads a public Solana wallet. CoinGecko prices the assets. Jupiter estimates a route into USDC. Here the market value is one dollar and fourteen cents. The accessible estimate? Fifty-eight cents. The goal is still out of reach.
+Now look at a separate saved goal. GoalBell reads a public Solana wallet through Helius. CoinGecko prices the assets. Jupiter estimates a route into USDC. Here the market value is one dollar and fourteen cents. The accessible estimate? Fifty-eight cents. The goal is still out of reach.
 
 I can close the browser. The agent keeps checking. Each scheduled row shows another assessment saved on the server.
 
@@ -37,7 +37,7 @@ One goal. A check I can inspect. And an agent that keeps watch. Try GoalBell at 
 - [01-hero.png](screenshots/01-hero.png) — Desktop hero and goal prompt
 - [02-landing.png](screenshots/02-landing.png) — Full landing page with examples and provider explanations
 - [03-create.png](screenshots/03-create.png) — Plain-language input before interpretation
-- [04-interpret.png](screenshots/04-interpret.png) — Structured parser output for a one-dollar goal. OpenAI quota exhausted
+- [04-interpret.png](screenshots/04-interpret.png) — Live OpenAI interpretation of the school savings target and reserve
 - [05-saved.png](screenshots/05-saved.png) — Saved private goal recovered from Redis
 - [06-underfunded.png](screenshots/06-underfunded.png) — One-dollar target, underfunded despite higher market value
 - [07-holdings.png](screenshots/07-holdings.png) — Solana balances, CoinGecko IDs and timestamps, Jupiter route and excluded asset
@@ -52,5 +52,7 @@ One goal. A check I can inspect. And an agent that keeps watch. Try GoalBell at 
 - [16-mobile-workspace.png](screenshots/16-mobile-workspace.png) — Mobile workspace and assessment
 - [17-tablet.png](screenshots/17-tablet.png) — Tablet landing page
 - [18-expired.png](screenshots/18-expired.png) — Expired assessment requesting fresh data
+
+- [19-helius.png](screenshots/19-helius.png) — Browser view of a sanitized Vercel runtime log extract and production assessment summary. This is supporting evidence outside the product interface.
 
 [Existing recording](../evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm) preserved from the clone. No new video or audio was created.

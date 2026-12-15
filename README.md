@@ -35,8 +35,8 @@ The browser creates a random bearer token and keeps it locally. The server index
 
 ## Production verification · 15 December 2026 UTC
 
-- **Interpretation** — The [production request](evidence/interpretation.json) extracted a $1 USD target through the labeled structured parser. OpenAI returned HTTP 429 for exhausted quota. Model extraction and model clarification remain unverified.
-- **RPC** — Production logs confirmed Helius HTTP 401 and a switch to public Solana mainnet RPC. The public endpoint is rate limited.
+- **OpenAI** — [Production interpretation](evidence/interpretation.json) returned `source: ai` from `gpt-4o-mini`. The school savings request yielded a $1 target, $0.20 retained and SOL as the only eligible symbol. [See the confirmation form](demo/screenshots/04-interpret.png). A [local request to the same handler](evidence/clarification.json) left both unknown amounts empty and requested clarification. The structured parser remains available if model access fails.
+- **Helius** — The [production runtime log and assessment](evidence/helius-production.json) show a mainnet balance response at slot 481955533 and three holdings. [View the sanitized evidence](demo/screenshots/19-helius.png). Public RPC remains available if Helius rejects authentication.
 - **Wallet and conversion** — The [first saved check](evidence/agent-initial.json) observed three mainnet holdings at 19:29:22 UTC. CoinGecko and a Jupiter SOL route yielded $1.15 market value and $0.58 estimated accessible value against a $1 target.
 - **Autonomy** — The [isolated record](evidence/agent-history.json) shows 16 scheduled underfunded assessments from 19:30:54.581 through 20:45:38.714 UTC with no browser running for this goal. The second check was at 19:35:27.908. The verifier never called cron. An unrelated token listed zero records and received HTTP 404 on a check of the known goal.
 - **Notification** — Editing the target from $1 to $0.10 produced [one in-app notice](demo/screenshots/12-notification.png). [Rechecking the achievable goal](evidence/agent-browser.json) preserved the same notification. This was an intentional target change, with no evidence of a market-driven crossing.
@@ -59,7 +59,7 @@ Visit [localhost:3000](http://localhost:3000). Use an isolated development store
 | Server variable | Purpose |
 | --- | --- |
 | `COINGECKO_API_KEY` or `COINGECKO_PRO_API_KEY` | CoinGecko Pro, otherwise public API |
-| `HELIUS_API_KEY` | Mainnet RPC with public fallback on HTTP 401 or 403 |
+| `HELIUS_API_KEY` | Bare key or full Helius mainnet URL with public fallback on HTTP 401 or 403 |
 | `SOLANA_RPC_URL` | Optional explicit override that bypasses Helius selection |
 | `JUPITER_API_KEY` | Swap V2 quotes |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Private persistence and monitoring |

@@ -52,5 +52,8 @@
 /home/sopski/GoalBell/demo/screenshots/18-expired.png
 \\wsl.localhost\Ubuntu\home\sopski\GoalBell\demo\screenshots\18-expired.png
 
+/home/sopski/GoalBell/demo/screenshots/19-helius.png
+\\wsl.localhost\Ubuntu\home\sopski\GoalBell\demo\screenshots\19-helius.png
+
 /home/sopski/GoalBell/evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm
 \\wsl.localhost\Ubuntu\home\sopski\GoalBell\evidence\browser\page@b41b220cb9decb73d8adb26b0d596bb3.webm

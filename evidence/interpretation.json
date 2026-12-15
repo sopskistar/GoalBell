@@ -1,6 +1,16 @@
 {
-  "at": "2026-12-15T20:53:44.016Z",
-  "source": "structured-fallback",
+  "at": "2026-12-15T21:25:30.318Z",
+  "prompt": "Save $1 for school using only SOL while keeping $0.20.",
+  "name": "Save for School",
+  "intention": "Save",
   "targetUsd": 1,
-  "missing": []
+  "currency": "USD",
+  "retainUsd": 0.2,
+  "eligibleSymbols": [
+    "SOL"
+  ],
+  "notificationCondition": "When target is reached",
+  "missing": [],
+  "source": "ai",
+  "model": "gpt-4o-mini"
 }
