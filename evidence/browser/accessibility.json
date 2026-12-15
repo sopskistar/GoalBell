@@ -2,99 +2,21 @@
   {
     "width": 1440,
     "path": "/",
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 25,
-        "targets": [
-          [
-            ".hero-kicker"
-          ],
-          [
-            ".hero-providers"
-          ],
-          [
-            ".mini-label"
-          ]
-        ]
-      }
-    ]
+    "violations": []
   },
   {
     "width": 1440,
     "path": "/workspace",
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 6,
-        "targets": [
-          [
-            ".network-label"
-          ],
-          [
-            ".back-site"
-          ],
-          [
-            ".side-title"
-          ]
-        ]
-      }
-    ]
+    "violations": []
   },
   {
     "width": 390,
     "path": "/",
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 23,
-        "targets": [
-          [
-            ".hero-kicker"
-          ],
-          [
-            ".hero-providers"
-          ],
-          [
-            ".mini-label"
-          ]
-        ]
-      },
-      {
-        "id": "scrollable-region-focusable",
-        "impact": "serious",
-        "nodes": 1,
-        "targets": [
-          [
-            ".market-strip-values"
-          ]
-        ]
-      }
-    ]
+    "violations": []
   },
   {
     "width": 390,
     "path": "/workspace",
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "nodes": 4,
-        "targets": [
-          [
-            ".back-site"
-          ],
-          [
-            ".workspace-eyebrow"
-          ],
-          [
-            ".workspace-heading > div > p"
-          ]
-        ]
-      }
-    ]
+    "violations": []
   }
 ]

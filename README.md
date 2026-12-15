@@ -45,7 +45,7 @@ See [architecture and calculation assumptions](docs/architecture.md), [research 
 - [Goal workspace](evidence/browser/workspace-1440.png)
 - [Goal creation](evidence/browser/create-goal-1440.png)
 - [Internal continuous scroll browser recording](evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm)
-- [Browser acceptance results](evidence/browser/results.json)
+- [Browser acceptance results](evidence/browser/results.json), [accessibility audit](evidence/browser/accessibility.json), and [freshness check](evidence/browser/freshness-results.json)
 - [Live achievable assessment](evidence/live-assessment.json), [live underfunded assessment](evidence/live-assessment-underfunded.json), and [production assessment](evidence/production-assessment.json)
 
 ### Run locally
@@ -63,6 +63,10 @@ npm run test
 ./node_modules/.bin/tsc --noEmit
 npm run build
 ```
+
+### Verification
+
+Ten financial engine tests pass. TypeScript and the production build pass. Chromium checked seven responsive widths without page errors or horizontal overflow. The final axe-core pass found zero WCAG A/AA violations on desktop and mobile landing and workspace views. A production browser flow verified both underfunded and achievable states and exactly one real alert after a repeat check. See [verification details](docs/verification.md).
 
 ### Security and current limits
 
