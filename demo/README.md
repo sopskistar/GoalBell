@@ -1,5 +1,13 @@
 # GoalBell · Written demo guide
 
+## Official Product Demo — Judge Walkthrough
+
+[![Watch the Full HD GoalBell walkthrough](../public/goalbell-demo.webp)](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4)
+
+**[Watch in your browser](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4)** · 2 minutes 8 seconds · 1920 × 1080 · [Download MP4](https://github.com/sopskistar/GoalBell/releases/download/demo-walkthrough/GoalBell-Official-Demo.mp4)
+
+This improved post-submission presentation shows the originally submitted product. The storyboard and narration below are the earlier planning notes. Their timings differ from the finished video.
+
 ## Storyboard
 
 | Time | Screenshots | Direction |
@@ -54,5 +62,12 @@ One goal. A check I can inspect. And an agent that keeps watch. Try GoalBell at 
 - [18-expired.png](screenshots/18-expired.png) — Expired assessment requesting fresh data
 
 - [19-helius.png](screenshots/19-helius.png) — Browser view of a sanitized Vercel runtime log extract and production assessment summary. This is supporting evidence outside the product interface.
+
+### Presentation preview
+
+These captures show the Watch Demo placement in a local production build. The original submission screenshots above are preserved.
+
+- [Desktop hero](screenshots/20-watch-desktop.png)
+- [Mobile hero](screenshots/21-watch-mobile.png)
 
 [Existing recording](../evidence/browser/page@b41b220cb9decb73d8adb26b0d596bb3.webm) preserved from the clone. No new video or audio was created.

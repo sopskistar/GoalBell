@@ -14,6 +14,16 @@
 
 ![GoalBell — production desktop experience](demo/screenshots/01-hero.png)
 
+## Official Product Demo — Judge Walkthrough
+
+[![Play the GoalBell judge walkthrough, 2 minutes 8 seconds](public/goalbell-demo.webp)](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4)
+
+**[▶ Watch the official demo](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4)** · 2 minutes 8 seconds · Full HD
+
+See GoalBell in action: genuine AI-powered goal interpretation, CoinGecko market intelligence, Solana mainnet holdings, Jupiter conversion estimates and autonomous financial goal monitoring.
+
+*An improved post-submission presentation of the originally submitted product.* [Download the original MP4](https://github.com/sopskistar/GoalBell/releases/download/demo-walkthrough/GoalBell-Official-Demo.mp4)
+
 ## Your goals come first
 
 A price alert tells you when a token reaches a number. It does not tell you whether your holdings can pay for school, rent or a laptop while preserving the amount you want to keep.
