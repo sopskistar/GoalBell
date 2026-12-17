@@ -1,18 +1,16 @@
-<div align="center">
-
 # GoalBell
 
-### Stop watching token prices. Start tracking what your crypto can help you afford.
+**Stop watching token prices. Start tracking what your crypto can help you afford.**
 
-**An autonomous financial goal agent powered by CoinGecko and Solana.**
+An autonomous financial goal agent that turns everyday intentions into monitored, measurable goals using CoinGecko market intelligence, Solana mainnet holdings and Jupiter conversion estimates.
 
-[Live application](https://goalbell.vercel.app/) · [Try the workspace](https://goalbell.vercel.app/workspace?new) · [Product walkthrough](demo/README.md) · [Verification evidence](evidence/)
+**CoinGecko API × Superteam — Long Tail Solana Hackathon | AI Agents**
 
-**CoinGecko × Solana Long Tail Hackathon · AI Agents**
+[![Live application](https://img.shields.io/badge/Live_app-GoalBell-245743?style=flat-square)](https://goalbell.vercel.app/) [![Solana mainnet](https://img.shields.io/badge/Solana-Mainnet-7655CA?style=flat-square)](https://goalbell.vercel.app/workspace?new) [![MIT License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](LICENSE)
 
-</div>
+[**Launch GoalBell**](https://goalbell.vercel.app/) · [**Watch the 2:08 demo**](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4) · [**Try the workspace**](https://goalbell.vercel.app/workspace?new) · [**Inspect verification evidence**](evidence/)
 
-![GoalBell — production desktop experience](demo/screenshots/01-hero.png)
+[![GoalBell — production desktop experience](demo/screenshots/01-hero.png)](https://goalbell.vercel.app/)
 
 ## Official Product Demo — Judge Walkthrough
 
@@ -24,11 +22,34 @@ See GoalBell in action: genuine AI-powered goal interpretation, CoinGecko market
 
 *An improved post-submission presentation of the originally submitted product.* [Download the original MP4](https://github.com/sopskistar/GoalBell/releases/download/demo-walkthrough/GoalBell-Official-Demo.mp4)
 
-## Your goals come first
+> **Read-only mainnet release:** GoalBell does not execute trades, hold funds or guarantee conversion proceeds. Notifications are in-app only.
+
+## The problem
 
 A price alert tells you when a token reaches a number. It does not tell you whether your holdings can pay for school, rent or a laptop while preserving the amount you want to keep.
 
 GoalBell turns a plain-language financial intention into a confirmed goal, evaluates it against live wallet and market data, and keeps monitoring it after the browser closes. When the assessment enters the achievable state, the agent records an in-app notification.
+
+## What makes GoalBell different
+
+- **Goals, not arbitrary price thresholds.** Monitor a school fee, rent payment or purchase while preserving a user-defined amount.
+- **Accessible value, not just portfolio value.** Combine independent reference prices with actual balances and route-dependent conversion estimates.
+- **AI interpretation, deterministic financial decisions.** The model interprets the intention; a tested engine evaluates the confirmed goal.
+- **Autonomy beyond the browser.** Scheduled server-side checks persist assessments and deduplicated notices.
+- **User control, not custody.** Confirm asset restrictions, edit goals and pause or resume monitoring without granting signing authority.
+
+## Explore the product in 60 seconds
+
+| Experience | What to try |
+| --- | --- |
+| [Describe a goal](https://goalbell.vercel.app/workspace?new) | Enter a financial intention and review the structured interpretation. |
+| Assess holdings | Inspect eligible SOL and SPL balances, reference prices and accessible estimates. |
+| Save and monitor | Save a confirmed goal and inspect persistent agent history. |
+| Review notifications | Inspect recorded goal-state changes and pause or resume monitoring. |
+| [Official demo](https://windw5nf4g1psowa.public.blob.vercel-storage.com/GoalBell-Official-Demo.mp4) | Watch the complete 2:08 walkthrough. |
+| [Verification evidence](evidence/) | Inspect recorded production assessments and scheduled checks. |
+
+## Production verification at a glance
 
 | Production evidence | Result |
 | --- | --- |
@@ -39,7 +60,7 @@ GoalBell turns a plain-language financial intention into a confirmed goal, evalu
 | Network | Solana mainnet |
 | Model | [OpenAI gpt-4o-mini, verified in production](evidence/interpretation.json) |
 
-## See GoalBell in action
+## From financial intention to autonomous monitoring
 
 ### 01 — Describe a goal
 
@@ -84,7 +105,7 @@ For the notification verification, the test target was deliberately lowered from
 
 Users can [pause](demo/screenshots/13-paused.png) and [resume](demo/screenshots/14-resumed.png) monitoring at any time.
 
-## CoinGecko and Solana at the core
+## CoinGecko is part of the decision mechanism
 
 | Integration | Role in the agent |
 | --- | --- |
@@ -99,7 +120,7 @@ CoinGecko is a financial input, not a decorative price feed. The agent uses its 
 
 ![Live holdings and provider data](demo/screenshots/07-holdings.png)
 
-## Architecture
+## Solana data and agent architecture
 
 ```mermaid
 flowchart LR
@@ -126,7 +147,7 @@ The [provider layer](src/lib/providers.ts) reserves 0.01 SOL for potential fees,
 
 The [agent store](src/lib/agent-store.ts) retains the latest assessment and up to 50 check events and 50 notices per goal. The [cron endpoint](app/api/agent/cron/route.ts) authenticates requests and acquires a Redis lock. Paused goals leave the active index. Manual and scheduled checks are labeled separately.
 
-## Inspect the production evidence
+## Proof, not promises
 
 All records below are from the project's verification work on December 15, 2026 (UTC).
 
@@ -203,6 +224,10 @@ node scripts/agent-screenshots.cjs --matrix
 - Quotes expire after 30 seconds and reference prices after two minutes. Estimates are not guaranteed proceeds; independent goals may count the same funds.
 - Notifications are in-app only. The scheduler processes at most 15 active IDs per invocation without pagination and depends on provider availability. Interpretation rate limiting is per server instance.
 - A labeled structured parser remains available when model access fails.
+
+## What's next
+
+Potential next steps include more reliable scheduling at scale, opt-in external notification channels and usability research with people saving toward everyday expenses. These are future directions, not shipped features or demonstrated commercial traction.
 
 ## License
 
